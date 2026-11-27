@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nandesh Kumar | AI for Robotics &amp; Intelligent Systems</title>
+  <meta name="description" content="Nandesh Kumar, Computer Science Engineer (University of Pécs). Machine learning for robot inverse kinematics, explainable NLP and AI-based network security.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f5fa8'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial'%3ENK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Nandesh Kumar</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div class="avatar"><img src="assets/img/profile.jpg" alt="Portrait of Nandesh Kumar"></div>
+    <div>
+      <h1>Nandesh Kumar</h1>
+      <p class="role">Computer Science Engineer · AI for Robotics &amp; Intelligent Systems</p>
+      <p class="meta">BSc Computer Science Engineering, University of Pécs · Pécs, Hungary</p>
+      <div class="links">
+        <a class="btn" data-email href="#contact">Email</a>
+        <a class="btn" href="https://github.com/nandesh2k25">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/nandesh-kumar">LinkedIn</a>
+        <a class="btn primary" id="cv-link" href="assets/Nandesh_Kumar_CV.pdf" hidden>Download CV</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am a final-year Computer Science Engineering student at the University of Pécs, Hungary, studying on a Stipendium Hungaricum scholarship. My bachelor's thesis applies machine learning to robotics: a neural network, written from scratch in NumPy, that proposes joint configurations for a robot arm, combined with a classical numerical solver that makes them exact.</p>
+    <p>I am interested in how learned and mathematical methods work together in systems that act in the physical world. Next, I want to study robotics, autonomous and intelligent systems at Master's level, and then work as a robotics software engineer.</p>
+    <div class="stats">
+      <div class="stat"><b>4.37 / 5</b><span>CGPA (credit-weighted)</span></div>
+      <div class="stat"><b>4 robot arms</b><span>handled by one IK method</span></div>
+      <div class="stat"><b>5 awards</b><span>as student tutor or teaching assistant</span></div>
+    </div>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+
+    <article class="card featured">
+      <span class="status">BSc thesis · defence Jan/Feb 2027</span>
+      <h3>Learning inverse kinematics for serial robot arms</h3>
+      <p class="sub">Supervisor: Dr. Tamás Storcz, University of Pécs</p>
+      <p>A robot arm can often reach the same target pose in several ways (up to eight for a UR5). A neural network trained to give one answer learns the average of those solutions, and the average is not a solution. I built a multi-head network that proposes several candidates at once, then refine each one with the Levenberg–Marquardt method.</p>
+      <ul class="points">
+        <li>Network, backpropagation and Adam optimiser written from scratch in NumPy, with every gradient checked numerically.</li>
+        <li>Same code for four arms: a 3-joint test arm, UR5, ABB IRB 120 and KUKA youBot.</li>
+        <li>With refinement, 99.8–100% of test targets converge in a median of 3–4 iterations, with position errors below 0.004 mm.</li>
+      </ul>
+      <ul class="tags"><li>Robotics</li><li>Neural networks</li><li>NumPy</li><li>Kinematics</li><li>Optimisation</li></ul>
+      <div class="card-links"><a href="thesis.html">Read the project summary →</a></div>
+    </article>
+
+    <article class="card">
+      <span class="status">Manuscript under review · Cornell Hospitality Quarterly</span>
+      <h3>Explainable AI for airline customer-experience analysis</h3>
+      <p class="sub">Co-author, with Dr. Shaista Jabeen</p>
+      <p>Why are passengers dissatisfied, not only how many? I cleaned 4,225 reviews of Turkish Airlines and Pegasus from TripAdvisor, Trustpilot and Facebook, and built the analysis pipeline. It combines Transformer sentiment and aspect-based analysis, BERTopic, and zero-shot classification into Organizational Justice and Kano categories, with SHAP to explain the predictions.</p>
+      <ul class="points">
+        <li>Validated against 250 manually coded reviews: 88% agreement for sentiment, 92% for each theory-based classification.</li>
+      </ul>
+      <div class="grid2">
+        <figure><div class="shot"><img src="assets/img/airline-sentiment.png" alt="Distribution of review sentiment" loading="lazy"></div><figcaption>Sentiment distribution across 4,225 reviews</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/airline-justice-kano.png" alt="Heatmap of Justice and Kano categories" loading="lazy"></div><figcaption>Organizational Justice × Kano categories</figcaption></figure>
+      </div>
+      <ul class="tags"><li>NLP</li><li>Transformers</li><li>BERTopic</li><li>SHAP</li><li>Statistics</li></ul>
+      <div class="card-links"><a href="https://github.com/nandesh2k25/airline-nlp-q1">Code on GitHub →</a></div>
+    </article>
+
+    <article class="card">
+      <span class="status">In progress · since Sep 2026</span>
+      <h3>Network digital twin for AI-based intrusion detection</h3>
+      <p class="sub">PTE MIK TMDK Technical Scientific Projects, University of Pécs</p>
+      <p>Digital twins are proposed as a way to give an intrusion detector context about the network it monitors, but few studies test whether that context adds anything beyond the traffic itself. I am building a controlled experiment: a Random Forest trained with and without digital-twin features, plus control models that check whether any gain is real or only a re-encoding of device identity. CICIDS2017 serves as a separate public benchmark. There are no results yet.</p>
+      <ul class="tags"><li>Cybersecurity</li><li>Anomaly detection</li><li>Random Forest</li><li>Digital twins</li></ul>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="card">
+      <h3>Distributed music-streaming platform</h3>
+      <p>A TypeScript microservice system: API gateway, authentication, catalogue, playlists, ingestion and streaming services, plus an FFmpeg worker on RabbitMQ. Audio is served with HTTP byte-range requests (p50 6.6 ms on a laptop), and a 5-minute upload is transcoded in about 7 seconds. The system has 200 automated tests across 9 packages.</p>
+      <figure><div class="shot"><img src="assets/img/streaming.png" alt="Web interface of the streaming platform" loading="lazy"></div></figure>
+      <ul class="tags"><li>TypeScript</li><li>Microservices</li><li>Redis</li><li>RabbitMQ</li><li>PostgreSQL</li><li>Docker</li></ul>
+      <div class="card-links"><a href="https://github.com/nandesh2k25/Distributed-Event-Driven-Multimedia-Streaming-Platform">Code on GitHub →</a></div>
+    </article>
+
+    <article class="card">
+      <h3>Kalorie Compass: AI nutrition recommender</h3>
+      <p>A nutrition platform with a FastAPI backend and React frontend. It calculates daily energy targets, adjusts for allergies and medical conditions, and recommends foods with a cosine-similarity nearest-neighbour model. Every recommendation comes with a clear explanation of why it was chosen.</p>
+      <figure><div class="shot"><img src="assets/img/kalorie.png" alt="Kalorie Compass dashboard" loading="lazy"></div></figure>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>scikit-learn</li><li>Recommender systems</li></ul>
+      <div class="card-links"><a href="https://github.com/nandesh2k25/Kalorie-Campass">Code on GitHub →</a></div>
+    </article>
+
+    <article class="card">
+      <h3>General health chatbot with safety filters</h3>
+      <p>A health assistant built during a 6-week AI/ML internship at DevelopersHub. It runs a local LLM (Mistral through Ollama) behind a Streamlit interface, with multi-turn conversation and filters that flag emergencies and dosage questions instead of answering them.</p>
+      <figure><div class="shot"><img src="assets/img/chatbot.png" alt="Health chatbot interface" loading="lazy"></div></figure>
+      <ul class="tags"><li>LLMs</li><li>Prompt engineering</li><li>Streamlit</li><li>Ollama</li></ul>
+      <div class="card-links"><a href="https://github.com/nandesh2k25/nandesh2k25-general-health-chatbot">Code on GitHub →</a></div>
+    </article>
+
+    <article class="card">
+      <h3>Breast cancer classification with SVM</h3>
+      <p>A support vector machine on the Wisconsin diagnostic dataset, tuned for recall because a missed malignant case costs most. It reaches 97.4% accuracy and 96.2% recall on malignant cases, confirmed by 5-fold cross-validation.</p>
+      <ul class="tags"><li>scikit-learn</li><li>SVM</li><li>Model evaluation</li></ul>
+      <div class="card-links"><a href="https://github.com/nandesh2k25/Medical-Diagnostics-Classifier">Code on GitHub →</a></div>
+    </article>
+
+    <p><a href="https://github.com/nandesh2k25?tab=repositories">More projects on GitHub →</a></p>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching &amp; awards</h2>
+    <p>Each of these roles is a competitive faculty scholarship at the University of Pécs.</p>
+    <ul class="timeline">
+      <li><span class="when">Sep 2026 – now</span><div><strong>Student Tutor, Databases</strong><span class="detail">SQL and PL/SQL examples and teaching materials</span></div></li>
+      <li><span class="when">Feb 2026 – now</span><div><strong>Teaching Assistant, Engineering Mathematics</strong><span class="detail">HELM initiative: interactive Moodle STACK exercises built with JSXGraph and LaTeX; awarded twice</span></div></li>
+      <li><span class="when">Feb – May 2026</span><div><strong>Student Tutor, Electronics 1</strong><span class="detail">Circuit simulations in TINA-TI; certified "excellent standard"</span></div></li>
+      <li><span class="when">Feb – May 2025</span><div><strong>Student Tutor, Introduction to Computing Science</strong><span class="detail">Certified "excellent standard"</span></div></li>
+      <li><span class="when">2023 – 2027</span><div><strong>Stipendium Hungaricum Scholarship</strong><span class="detail">Full bachelor's degree scholarship, Tempus Public Foundation, Hungary</span></div></li>
+      <li><span class="when">Apr 2025</span><div><strong>Erasmus+ Youth Exchange "LEAD"</strong><span class="detail">Learning, Engaging, Acting for Democracy, Horezu, Romania (46 participants from 5 countries)</span></div></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education &amp; skills</h2>
+    <ul class="timeline">
+      <li><span class="when">Sep 2023 – Feb 2027</span><div><strong>BSc Computer Science Engineering, University of Pécs</strong><span class="detail">English-taught · CGPA 4.37 / 5.00 · 204 ECTS completed · grade average rose every year, to 4.89 in the latest semester. Excellent (5) in System Theory, Operating Systems, Databases 1 and 2, Software Engineering, Measurement and Data Acquisition, and Advanced Networking.</span></div></li>
+    </ul>
+
+    <h3 style="margin-top:22px">Certificates</h3>
+    <ul class="points">
+      <li>Cisco Networking Academy: CCNA Introduction to Networks; CCNA Switching, Routing and Wireless Essentials; Network Defense; Endpoint Security; Junior Cybersecurity Analyst Career Path exam</li>
+      <li>DevelopersHub: AI &amp; Machine Learning internship, 6 weeks (2026)</li>
+      <li>Coursera: Learning How to Learn (2023)</li>
+    </ul>
+
+    <h3 style="margin-top:22px">Skills</h3>
+    <table>
+      <tr><th>Machine learning</th><td>Neural networks from scratch, Transformers, NLP, BERTopic, SHAP, Random Forest, SVM, scikit-learn, NumPy, Pandas</td></tr>
+      <tr><th>Robotics &amp; maths</th><td>Forward and inverse kinematics, Denavit–Hartenberg, Levenberg–Marquardt, control theory and state-space models</td></tr>
+      <tr><th>Programming</th><td>Python, Java, TypeScript/JavaScript, C, SQL (MySQL, PL/SQL)</td></tr>
+      <tr><th>Tools</th><td>Git, Docker, Linux, MATLAB/Simulink, Spring Boot, FastAPI, Streamlit</td></tr>
+      <tr><th>Languages</th><td>English (B2, all education in English), Urdu (native), German (basic)</td></tr>
+    </table>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>I am applying for Master's programmes in robotics and intelligent systems for 2027. I am happy to hear from admissions committees, researchers and potential supervisors.</p>
+    <div class="links">
+      <a class="btn" data-email data-email-text href="#contact">Email</a>
+      <a class="btn" href="https://github.com/nandesh2k25">github.com/nandesh2k25</a>
+      <a class="btn" href="https://www.linkedin.com/in/nandesh-kumar">LinkedIn</a>
+    </div>
+    <noscript><p>Email: nandesh.2k23 [at] gmail [dot] com</p></noscript>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Nandesh Kumar</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

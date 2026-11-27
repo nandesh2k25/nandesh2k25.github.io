@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Inverse Kinematics | Nandesh Kumar</title>
+  <meta name="description" content="BSc thesis by Nandesh Kumar: a multi-head neural network combined with Levenberg–Marquardt refinement for inverse kinematics of serial robot arms.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f5fa8'/%3E%3Ctext x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='Arial'%3ENK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nandesh Kumar</a>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#demo">Demo app</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <header style="padding:48px 0 28px">
+    <span class="status">BSc thesis · University of Pécs · defence Jan/Feb 2027</span>
+    <h1 style="margin:6px 0 10px;font-size:32px;line-height:1.2">Learning inverse kinematics for serial robot arms</h1>
+    <p class="sub">Inverse Kinematics Regression Model: a Generalized Neural Network Combined with Levenberg–Marquardt Refinement for Revolute Joint Serial Arms<br>Author: Nandesh Kumar · Supervisor: Dr. Tamás Storcz</p>
+    <div class="stats">
+      <div class="stat"><b>99.8–100%</b><span>of targets solved after refinement</span></div>
+      <div class="stat"><b>≤ 0.0034 mm</b><span>position error on all four arms</span></div>
+      <div class="stat"><b>1.6–5.4 ms</b><span>per target on a laptop</span></div>
+    </div>
+  </header>
+
+  <section id="problem">
+    <h2>The problem</h2>
+    <p>A robot arm is controlled through its joints, but its tasks are described in space: put the tool at this position and orientation. Inverse kinematics finds the joint angles that do this. Classical approaches have trade-offs. Closed-form solutions are exact but must be derived separately for each arm. Iterative solvers work for any arm, but they need a good starting point and can fail to converge.</p>
+    <p>A neural network can learn the mapping from examples, which forward kinematics generates for free. However, a pose usually has several valid joint solutions. A network trained to output one answer learns the <em>average</em> of the solutions, which is not itself a solution. On the thesis's 3-joint arm, such a network stays at about 114 mm error however long it is trained. Singularities and joint limits make the problem harder still.</p>
+  </section>
+
+  <section id="method">
+    <h2>Method</h2>
+    <ul class="points">
+      <li><strong>Data from forward kinematics.</strong> Joint angles are sampled within each arm's real limits, and exact poses are computed from Denavit–Hartenberg parameters. An arm is just a configuration, so the same code runs on every arm.</li>
+      <li><strong>Network written from scratch in NumPy.</strong> Forward and backward passes and the Adam optimiser are hand-written, with no deep-learning framework. Every gradient is checked against finite differences before training starts.</li>
+      <li><strong>Several output heads.</strong> A relaxed winner-take-all loss lets each head specialise on a different solution without being told which branch is correct. A forward-kinematics consistency term penalises the error in space, not only in joint angles.</li>
+      <li><strong>Levenberg–Marquardt refinement.</strong> Each head's guess seeds a numerical solver, and the best refined answer is kept. The network provides good starting points; the solver provides the final precision.</li>
+      <li><strong>Beyond single targets.</strong> The thesis also covers path tracking with warm starts and network recovery, time-scaling under joint speed and acceleration limits, and behaviour near singularities.</li>
+    </ul>
+  </section>
+
+  <section id="results">
+    <h2>Results</h2>
+    <p>The method was evaluated on four arms: a 3-joint arm designed for the thesis, the UR5 and ABB IRB 120 (six joints each) and the KUKA youBot (five joints). All results are from simulation, on noise-free targets.</p>
+    <table>
+      <tr><th>Stage</th><th>3-joint arm</th><th>UR5 · IRB 120 · youBot</th></tr>
+      <tr><td>Single-output network</td><td>≈ 114 mm</td><td>–</td></tr>
+      <tr><td>Multi-head network alone</td><td>31 mm</td><td>11–16 mm</td></tr>
+      <tr><td>Network + Levenberg–Marquardt</td><td colspan="2">0.00003–0.0034 mm; 99.84–100% of targets converge in a median of 3–4 iterations</td></tr>
+    </table>
+    <figure><div class="shot"><img src="assets/img/thesis-results.png" alt="Position error before and after refinement" loading="lazy"></div><figcaption>Position error before and after Levenberg–Marquardt refinement</figcaption></figure>
+    <h3>What each part contributes</h3>
+    <p>Started from the network's guesses, the solver reaches 99.8% of targets, compared with about 40% from a random start, and it needs fewer iterations. Two honest findings are reported in the thesis as well. When every seed is refined, a nearest-neighbour lookup in the training data reaches almost the same accuracy. And the heads do not map one-to-one onto solution branches, so the pipeline cannot return a specifically requested branch. On the UR5, training 16 times longer reduced the network's error by only 24%, which is why the refinement step is needed.</p>
+    <h3>How the work was done</h3>
+    <ul class="points">
+      <li>Expected outcomes were written down before each experiment and the results reported against them, including negative ones.</li>
+      <li>Runs were repeated over several random seeds and reported as mean ± standard deviation.</li>
+      <li>Final numbers were checked on a fresh test set that was never used for any decision.</li>
+    </ul>
+  </section>
+
+  <section id="demo">
+    <h2>Demonstration application</h2>
+    <p>A Streamlit and Plotly app (about 1,750 lines of Python) is built on the exported solver module. You can pick one of ten built-in arms or enter your own DH table with 2–7 joints and check it in a 3D preview. You can then train a model with a live loss curve, compare the network alone with the full pipeline, and track and animate trajectories.</p>
+    <div class="grid2">
+      <figure><div class="shot"><img src="assets/img/thesis-demo.png" alt="Demo app: robot and model page with 3D arm preview" loading="lazy"></div><figcaption>Robot and model selection with 3D preview</figcaption></figure>
+      <figure><div class="shot"><img src="assets/img/thesis-trajectory.png" alt="Demo app: trajectory tracking" loading="lazy"></div><figcaption>Trajectory tracking and animation</figcaption></figure>
+    </div>
+    <ul class="tags"><li>Python</li><li>NumPy</li><li>Streamlit</li><li>Plotly</li><li>Robot kinematics</li><li>Numerical optimisation</li></ul>
+    <a class="back" href="index.html">← Back to the main page</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Nandesh Kumar</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
