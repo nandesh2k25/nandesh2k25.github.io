@@ -1,8 +1,8 @@
 # Portfolio: Nandesh Kumar
 
-Personal portfolio site, live at https://nandesh-kumar.vercel.app
+Personal portfolio site, live at https://nandesh2k25.github.io
 
-Plain HTML and CSS with no build step: `index.html` (main page), `thesis.html` (thesis summary), `style.css` and `script.js`. Every push to `main` deploys on Vercel.
+Plain HTML and CSS with no build step: `index.html` (main page), `thesis.html` (thesis summary), `style.css` and `script.js`. GitHub Pages publishes every push to `main`.
 
 ## Images
 
